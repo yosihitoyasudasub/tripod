@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tripod | 3本指ハンドとピンセットで、炒り豆をつまむ</title>
+<meta name="description" content="自作の3本指ロボットハンドがピンセットを持ち、カメラで見つけた炒り豆を1粒ずつつまむ。第1回GMOロボットハンドコンテストのエントリー資料。">
+<style>
+:root{--bg:#f7f8f6;--ink:#1e2422;--sub:#59635f;--line:#d5dbd7;--card:#fff;--acc:#1c6b57;--bar:#dfe5e1;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#151a18;--ink:#e8ece9;--sub:#a3ada8;--line:#333c38;--card:#1d2421;--acc:#74c9ae;--bar:#333c38;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.85 "Hiragino Sans","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif}
+main,header,footer{max-width:920px;margin:0 auto;padding:0 20px}
+header{padding-top:56px}
+h1{font-size:clamp(28px,5.4vw,46px);line-height:1.35;margin:0 0 18px;}h1 span{display:inline-block}
+h2{font-size:26px;line-height:1.4;margin:72px 0 14px}
+h3{font-size:18px;margin:32px 0 6px}
+p{margin:0 0 16px;max-width:42em}
+.lead{font-size:19px}
+.sub,figcaption,footer{color:var(--sub);font-size:14.5px;line-height:1.7}
+figure{margin:24px 0}
+img,video{display:block;width:100%;height:auto;border-radius:6px;background:#000}
+figcaption{margin-top:8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.two figure,.three figure{margin:0}
+@media(max-width:640px){.two,.three{grid-template-columns:1fr}}
+@media(max-width:640px){table{font-size:14.5px}td,th{padding-right:10px}td:first-child{min-width:5.2em}}
+.tbl{overflow-x:auto;margin:20px 0}
+table{border-collapse:collapse;width:100%;font-size:15.5px;line-height:1.7}
+th,td{text-align:left;vertical-align:top;padding:11px 14px 11px 0;border-bottom:1px solid var(--line)}
+th{color:var(--sub);font-weight:600;font-size:14px}
+ol.flow{padding-left:1.5em;max-width:42em}ol.flow li{margin-bottom:8px}
+.bars{margin:20px 0;display:grid;gap:12px;max-width:640px}
+.bars div{display:grid;grid-template-columns:15em 1fr 3em;gap:12px;align-items:center;font-size:15.5px}
+.bars i{display:block;height:18px;background:var(--bar);border-radius:3px;width:calc(var(--n)/5*100%)}
+.bars .ok i{background:var(--acc)}
+@media(max-width:640px){.bars div{grid-template-columns:1fr 3em}.bars span{grid-column:1/-1;margin-bottom:-8px}}
+a{color:var(--acc)}
+footer{margin-top:80px;padding-top:20px;padding-bottom:48px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header>
+<h1><span>3本指ハンドとピンセットで、</span><span>炒り豆をつまむ</span></h1>
+<p class="lead">自作の3本指ハンドをロボットアームに付け、ピンセットで炒り豆を1粒ずつつまみます。遠隔操作は使わず、カメラで見て自律で動かすことを目指しています。</p>
+<p class="sub">チーム Tripod ／ 第1回GMOロボットハンドコンテスト エントリー資料（2026年12月）</p>
+<figure>
+<video controls muted playsinline preload="metadata" poster="img/a5_fixed_3_lifted.jpg" src="media/grasp1_stills.mp4"></video>
+<figcaption>皿の上の豆を挟み、30 mm持ち上げ、皿に離すまで。試験中に撮った写真40組をつないだコマ送りで、左が固定カメラ、右が手先カメラです（2026年12月14日。実際は約70秒）。</figcaption>
+</figure>
+</header>
+<main>
+
+<h2>いまできていること</h2>
+<p>2026年12月14日に、白い皿に置いた37粒の中から1粒を挟み、30 mm持ち上げ、皿に離す動作に1回成功しました。豆を選ぶところから離すところまで、自動で動いています。</p>
+<div class="three">
+<figure><img src="img/a5_fixed_2_closed.jpg" alt="ピンセットが豆を両側から挟んでいる" width="1000" height="750"><figcaption>1. 閉じて挟む</figcaption></figure>
+<figure><img src="img/a5_fixed_3_lifted.jpg" alt="持ち上げた豆が、ピンセットの先端の間にある" width="1000" height="750"><figcaption>2. 30 mm持ち上げる</figcaption></figure>
+<figure><img src="img/a5_fixed_4_opened.jpg" alt="先端が開き、豆が皿に落ちている" width="1000" height="750"><figcaption>3. 開いて皿に離す（右下の豆）</figcaption></figure>
+</div>
+
+<h3>成功の割合は、まだ低い</h3>
+<p>同じ日に最後まで動かした試験は11回で、成功は1回です。ほかに1回持ち上がりましたが、ピンセットの先端が豆に刺さっていたので、成功には数えていません。このほか、途中の判定で止めた試験が8回あります。1粒に1〜2分かかり、別の皿へ運ぶ動作はこのハンドではまだ行っていません。</p>
+<div class="bars">
+<div class="ok"><span>挟んで持ち上げ、離した</span><i style="--n:1"></i><b>1回</b></div>
+<div><span>先端が刺さって持ち上がった</span><i style="--n:1"></i><b>1回</b></div>
+<div><span>挟んだが途中で落とした</span><i style="--n:4"></i><b>4回</b></div>
+<div><span>豆から外れた</span><i style="--n:5"></i><b>5回</b></div>
+</div>
+
+<h2>しくみ</h2>
+<p>チーム名の Tripod（三脚）は、親指・人差し指・中指の3本で物をつまむ持ち方「tripod grasp」から取りました。</p>
+<div class="two">
+<figure><img src="img/hand.jpg" alt="3本指ハンドがピンセットを持ち、皿の上の豆に向いている" width="1200" height="1600"><figcaption>自作の3本指ハンド。指2本がピンセットの両側を押し、もう1本が先端の近くで支えます。指を閉じるとピンセットが閉じ、ゆるめるとばねで開きます。灰色のテープは仮の固定です。</figcaption></figure>
+<figure><img src="img/overview.jpg" alt="机の上のアーム、ハンド、皿、較正用のシート" width="1200" height="1600"><figcaption>アーム、ハンド、皿の配置。下に敷いた模様のシートと、アームに貼ったマーカーで、カメラとアームの位置関係を求めます。</figcaption></figure>
+</div>
+<div class="two" style="margin-top:20px">
+<figure><img src="img/detect.jpg" alt="皿の上の豆にAIの検出枠が重なっている" width="1000" height="850"><figcaption>AI（YOLO）が見つけた豆。緑の丸が、成功した試験でつかんだ豆です。</figcaption></figure>
+<figure><img src="img/cad_arm_hand.jpg" alt="アームとハンドのCAD" width="940" height="760"><figcaption>アームとハンドのCAD。ハンドは手首に直接付けています。</figcaption></figure>
+</div>
+<h3>動きの流れ</h3>
+<ol class="flow">
+<li>固定カメラで皿を撮り、AIで豆を見つけて、周りの空いた1粒を選ぶ。</li>
+<li>選んだ豆の30 mm上へ、ピンセットの先端を運ぶ。</li>
+<li>手先カメラの位置を少しずつ変えて撮り、豆までの高さを測る。</li>
+<li>固定カメラで左右のずれを直しながら、少しずつ下ろす。</li>
+<li>指を閉じて豆を挟み、持ち上げる。</li>
+</ol>
+<h3>使っているもの</h3>
+<div class="tbl"><table>
+<tr><th>部分</th><th>内容</th></tr>
+<tr><td>アーム</td><td>ROBOTIS OMX-F（5自由度）</td></tr>
+<tr><td>ハンド</td><td>自作。サーボ XL330 を3個、部品は3Dプリント</td></tr>
+<tr><td>固定カメラ</td><td>Luxonis OAK-D Lite。豆を見つけ、位置を出す</td></tr>
+<tr><td>手先カメラ</td><td>内視鏡型の小型カメラ。豆までの高さを測る</td></tr>
+<tr><td>中継基板</td><td>OpenRB-150。PCからの通信が途切れるとアームを止めるファームウェアを自作</td></tr>
+<tr><td>ソフト</td><td>Python、MuJoCo、OpenCV、YOLO</td></tr>
+</table></div>
+
+<h2>進め方</h2>
+<p>ハンドの形は、物理シミュレーション（MuJoCo）で試してから作っています。5本指、4本指、3本指と、アーム純正のグリッパを改造した案を比べました。</p>
+<p>設計の検討、プログラム、試験の分析は、生成AI（Claude Code）と一緒に進めています。AIが試験の画像と数値から原因を考えてプログラムを直し、人は方針、ハードの組み立て、安全の確認を受け持ちます。</p>
+<p>動かす前には、関節の範囲、干渉、速さ、先端の高さをプログラムで判定し、外れていれば動かしません。</p>
+
+<h2>これから直すこと</h2>
+<div class="tbl"><table>
+<tr><th>課題</th><th>わかっていること</th><th>改修の案</th></tr>
+<tr><td>先端の開きに余裕がない</td><td>開きは約9 mm、豆の幅は7〜9 mm。左右のわずかなずれで外れる</td><td>開きを12 mm以上に広げる</td></tr>
+<tr><td>ピンセットがハンドから抜ける</td><td>何も挟まずに閉じきると抜けた。今はテープで仮に止めている</td><td>ハンドに長手方向の止めを付ける</td></tr>
+<tr><td>手先カメラで最後の位置合わせができない</td><td>先端が近すぎてぼけ、豆が指の陰に隠れる</td><td>カメラの位置を見直す</td></tr>
+<tr><td>先端が豆に刺さる</td><td>ピンセットの先が細くとがっている。11回のうち1回起きた</td><td>先端を当てる位置と、閉じる力を見直す</td></tr>
+<tr><td>つかめる豆の向きが限られる</td><td>ピンセットの開く向きを固定している</td><td>手首とカメラを一緒に回して、豆の向きに合わせる</td></tr>
+</table></div>
+
+<h2>予定</h2>
+<div class="tbl"><table>
+<tr><th>時期</th><th>内容</th></tr>
+<tr><td>2026年12月</td><td>ハンドの改修を設計し、シミュレーションで確かめる</td></tr>
+<tr><td>2027年1月</td><td>改修したハンドで、皿から皿への1サイクルを自律で行う</td></tr>
+<tr><td>2027年2月</td><td>1粒の時間を縮め、5分間の連続運転をする</td></tr>
+</table></div>
+<h2>くわしい資料</h2>
+<ul>
+<li><a href="https://github.com/yosihitoyasudasub/tripod/blob/main/docs/01_%E4%BB%95%E6%A7%98%E6%9B%B8.md">仕様書</a></li>
+<li><a href="https://github.com/yosihitoyasudasub/tripod/blob/main/docs/02_%E8%A9%A6%E9%A8%93%E3%81%AE%E7%B5%90%E6%9E%9C.md">試験の結果</a></li>
+<li><a href="https://github.com/yosihitoyasudasub/tripod/blob/main/docs/03_%E4%BB%8A%E5%BE%8C%E3%81%AE%E8%A8%88%E7%94%BB.md">今後の計画</a></li>
+</ul>
+</main>
+<footer>掲載している数値は、2026年12月14日までの実機試験の記録によるものです。本ページは参加者が作成したもので、主催者の公式ページではありません。</footer>
+</body>
+</html>
